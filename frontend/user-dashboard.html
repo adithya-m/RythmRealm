@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your learning space — RythmRealm</title>
+  <link rel="stylesheet" href="css/styles.css"><script defer src="js/app.js"></script>
+</head>
+<body data-dashboard-page>
+  <header class="topbar"><div class="container topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">♫</span>Rythm<em>Realm</em></a>
+    <span class="muted dashboard-user-chip" data-header-user>Learning space</span>
+    <a href="index.html" class="text-link">↗ Home</a>
+  </div></header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="User navigation">
+      <div class="side-label">Your space</div>
+      <a class="side-link active" href="#dashboard" data-side-link><span class="side-icon">⌂</span>Dashboard</a>
+      <a class="side-link" href="#music" data-side-link><span class="side-icon">♫</span>Music</a>
+      <a class="side-link" href="#dance" data-side-link><span class="side-icon">✧</span>Dance</a>
+      <a class="side-link" href="#culture" data-side-link><span class="side-icon">◈</span>Cultural Arts</a>
+      <a class="side-link" href="#my-learning" data-side-link><span class="side-icon">▣</span>My Learning</a>
+      <a class="side-link" href="#recently-watched" data-side-link><span class="side-icon">◷</span>Recently Watched</a>
+      <a class="side-link" href="#profile" data-side-link><span class="side-icon">◎</span>Profile</a>
+      <div class="side-label">Account</div>
+      <button class="side-link side-button" type="button" data-logout><span class="side-icon">↪</span>Logout</button>
+    </aside>
+    <main class="main dashboard-main">
+      <div class="welcome" id="dashboard"><div><div class="eyebrow">Your creative journey</div><h1 class="page-title">Welcome back, <span data-user-name>there</span> <span style="color:var(--gold)">✦</span></h1><p class="muted">A little practice today goes a long way.</p></div><button class="menu-toggle sidebar-toggle" data-sidebar-toggle aria-label="Toggle sidebar" aria-expanded="false">☰</button></div>
+      <p class="dashboard-notice" data-dashboard-message role="status" aria-live="polite"></p>
+      <section class="dashboard-stats" aria-label="Learning statistics">
+        <article class="stat"><span>Lessons available</span><strong data-total-lessons>—</strong><small class="muted">Published across all arts</small></article>
+        <article class="stat"><span>Lessons completed</span><strong data-lessons-completed>—</strong><small class="muted">Keep your momentum</small></article>
+        <article class="stat"><span>Lessons pending</span><strong data-lessons-pending>—</strong><small class="muted">Ready when you are</small></article>
+        <article class="stat"><span>Recently watched</span><strong data-recent-count>—</strong><small class="muted">Lessons in your history</small></article>
+      </section>
+      <section class="progress-overview" aria-label="Overall learning progress"><div class="progress-overview-label"><strong>Overall progress</strong><span data-progress-percent>0%</span></div><div class="progress-track" role="progressbar" aria-label="Lessons completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-track><span data-progress-fill></span></div></section>
+      <section class="dashboard-section search-section" id="search"><div class="section-head"><div><div class="eyebrow">Find your next lesson</div><h2>Search lessons</h2></div></div><div class="search-controls"><label class="search-query-field">Search by lesson, art, style or instructor<input type="search" placeholder="Try Carnatic, hip-hop or an instructor name" data-global-search></label><label>Main category<select data-search-main><option value="">All arts</option></select></label><label>Subcategory<select data-search-category><option value="">All subcategories</option></select></label><label>Difficulty<select data-search-difficulty><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><button class="btn btn-outline" type="button" data-clear-search>Clear filters</button></div><p class="search-feedback muted" data-search-feedback aria-live="polite"></p><div class="lesson-grid" data-search-results><div class="empty-state">Search published lessons across RythmRealm.</div></div></section>
+      <section class="dashboard-section" id="my-learning"><div class="section-head"><div><div class="eyebrow">Pick up your practice</div><h2>Continue learning</h2></div><span class="muted">Your in-progress lessons</span></div><div class="lesson-grid" data-continue-list><div class="loading-state">Loading your learning…</div></div></section>
+      <section class="dashboard-section" id="featured"><div class="section-head"><div><div class="eyebrow">Find your flow</div><h2>Featured categories</h2></div></div><div class="grid featured-main-categories"><a class="category-card" href="#music"><div class="card-icon">♫</div><h3>Music</h3><p>Explore ragas, rhythm and sound.</p><span class="arrow">↗</span></a><a class="category-card" href="#dance"><div class="card-icon">✧</div><h3>Dance</h3><p>Move, connect and tell stories.</p><span class="arrow">↗</span></a><a class="category-card" href="#culture"><div class="card-icon">◈</div><h3>Cultural Arts</h3><p>Discover craft and creative expression.</p><span class="arrow">↗</span></a></div></section>
+      <section class="dashboard-section" id="music"><div class="section-head"><div><div class="eyebrow">Listen and create</div><h2>Music</h2></div><span class="muted">Explore a new sound</span></div><div class="category-grid" data-category-list="Music"><div class="loading-state">Loading Music categories…</div></div></section>
+      <section class="dashboard-section" id="dance"><div class="section-head"><div><div class="eyebrow">Move with intention</div><h2>Dance</h2></div><span class="muted">Find your movement</span></div><div class="category-grid" data-category-list="Dance"><div class="loading-state">Loading Dance categories…</div></div></section>
+      <section class="dashboard-section" id="culture"><div class="section-head"><div><div class="eyebrow">Make and share meaning</div><h2>Cultural Arts</h2></div><span class="muted">Explore creative traditions</span></div><div class="category-grid" data-category-list="Cultural Arts"><div class="loading-state">Loading Cultural Arts categories…</div></div></section>
+      <section class="dashboard-section category-detail-section" id="category-view" hidden>
+        <button class="btn btn-outline back-categories" type="button" data-back-categories>← All categories</button>
+        <div class="category-detail-heading"><div><div class="eyebrow" data-detail-main-category>Category</div><h2 data-detail-title></h2><p class="muted" data-detail-description></p></div></div>
+        <div class="category-search"><label for="category-search-input">Search lessons</label><input id="category-search-input" type="search" placeholder="Search titles or instructors…" data-category-search></div>
+        <div class="lesson-grid" data-category-lessons><div class="loading-state">Loading lessons…</div></div>
+      </section>
+      <section class="dashboard-section" id="recently-added"><div class="section-head"><div><div class="eyebrow">New inspiration</div><h2>Recently added lessons</h2></div></div><div class="lesson-grid" data-recently-added><div class="loading-state">Loading new lessons…</div></div></section>
+      <section class="dashboard-section" id="recently-watched"><div class="section-head"><div><div class="eyebrow">Your recent practice</div><h2>Recently watched</h2></div></div><div class="lesson-grid" data-recently-watched><div class="loading-state">Loading your history…</div></div></section>
+      <section class="dashboard-section" id="completed-lessons"><div class="section-head"><div><div class="eyebrow">Your milestones</div><h2>Completed lessons</h2></div></div><div class="lesson-grid" data-completed-list><div class="loading-state">Loading completed lessons…</div></div></section>
+      <section class="dashboard-section" id="pending-lessons"><div class="section-head"><div><div class="eyebrow">Keep exploring</div><h2>Pending lessons</h2></div><span class="muted">Lessons you have not completed yet</span></div><div class="lesson-grid" data-pending-list><div class="loading-state">Loading pending lessons…</div></div></section>
+      <section class="dashboard-section" id="profile"><div class="section-head"><div><div class="eyebrow">Your account</div><h2>Profile</h2></div></div><div class="profile-panel"><div class="avatar" data-profile-avatar>RR</div><div><strong data-profile-name>Loading profile…</strong><div class="muted" data-profile-email></div><div class="muted" data-profile-created></div></div></div><form class="profile-edit-form" data-profile-form><label>Full name<input name="full_name" required maxlength="120"></label><label>Username<input name="username" required minlength="3" maxlength="40" autocomplete="username"></label><label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label><button class="btn btn-primary" type="submit" data-profile-save>Save profile</button><p class="dashboard-notice" data-profile-message role="status" aria-live="polite"></p></form></section>
+    </main>
+  </div>
+</body>
+</html>

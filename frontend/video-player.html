@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson — RythmRealm</title><link rel="stylesheet" href="css/styles.css"><script defer src="js/app.js"></script></head>
+<body data-video-player>
+  <header class="topbar"><div class="container topbar-inner"><a class="brand" href="index.html"><span class="brand-mark">♫</span>Rythm<em>Realm</em></a><a href="user-dashboard.html#my-learning" class="text-link">← Back to learning</a><a href="user-dashboard.html#recently-watched" class="text-link player-learning-link">My learning</a></div></header>
+  <main class="container player-page">
+    <a class="player-back-link" data-back-category href="user-dashboard.html">← Back to category</a>
+    <div class="eyebrow player-category-label" data-player-category>Loading category…</div>
+    <div class="player-layout player-learning-layout">
+      <section class="player-primary">
+        <div class="video-frame dynamic-video-frame player-host" data-player-frame><div class="loading-state">Loading lesson…</div></div>
+        <p class="dashboard-notice player-status" data-player-status role="status" aria-live="polite"></p>
+        <h1 class="page-title" data-player-title>Loading lesson…</h1>
+        <p class="muted player-description" data-player-description></p>
+        <div class="instructor"><div class="avatar">♫</div><div><strong data-player-instructor>RythmRealm instructor</strong><div class="muted player-meta-line"><span data-player-difficulty>All levels</span> · <span data-player-subcategory></span></div></div></div>
+        <div class="lesson-controls player-controls"><button class="btn btn-outline disabled-link" type="button" data-previous-lesson disabled>← Previous lesson</button><button class="btn btn-complete" type="button" data-complete-lesson disabled>Mark as completed</button><button class="btn disabled-link" type="button" data-next-lesson disabled>Next lesson →</button></div>
+      </section>
+      <aside class="lesson-list player-lesson-list" aria-label="Lessons in this category">
+        <div class="section-head"><div><span class="eyebrow">This subcategory</span><h2 data-playlist-title style="font-size:1.4rem">Lessons</h2></div><span class="pill" data-playlist-count>—</span></div>
+        <div class="player-playlist" data-player-lessons><div class="loading-state">Loading lessons…</div></div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

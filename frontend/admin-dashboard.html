@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin dashboard — RythmRealm</title><link rel="stylesheet" href="css/styles.css"><script defer src="js/app.js"></script></head>
+<body data-admin-page>
+<header class="topbar"><div class="container topbar-inner"><a class="brand" href="index.html"><span class="brand-mark">♫</span>Rythm<em>Realm</em></a><span class="muted admin-user-chip" data-admin-user>Admin console</span><a href="user-dashboard.html" class="text-link">↗ Learning site</a></div></header>
+<div class="app-shell admin-shell">
+  <aside class="sidebar" aria-label="Admin navigation">
+    <div class="side-label">Administration</div>
+    <a class="side-link active" href="#admin-overview" data-admin-nav><span class="side-icon">⌂</span>Dashboard</a>
+    <a class="side-link" href="#add-video" data-admin-nav><span class="side-icon">⊕</span>Add Video</a>
+    <a class="side-link" href="#manage-videos" data-admin-nav><span class="side-icon">▣</span>Manage Videos</a>
+    <a class="side-link" href="#manage-categories" data-admin-nav><span class="side-icon">◈</span>Manage Categories</a>
+    <a class="side-link" href="#manage-users" data-admin-nav><span class="side-icon">◎</span>Manage Users</a>
+    <a class="side-link" href="#analytics" data-admin-nav><span class="side-icon">▥</span>Analytics</a>
+    <div class="side-label">Account</div>
+    <button class="side-link side-button" type="button" data-admin-logout><span class="side-icon">↪</span>Logout</button>
+  </aside>
+  <main class="main admin-main">
+    <div class="welcome" id="admin-overview"><div><div class="eyebrow">Platform overview</div><h1 class="page-title">Admin dashboard</h1><p class="muted">Manage lessons and keep your creative community moving.</p></div><button class="menu-toggle sidebar-toggle" data-sidebar-toggle aria-label="Toggle sidebar" aria-expanded="false">☰</button></div>
+    <p class="admin-notice" data-admin-message role="status" aria-live="polite"></p>
+    <section class="admin-stats admin-stats-live" id="analytics" aria-label="Platform statistics">
+      <div class="stat"><span>Registered users</span><strong data-stat="total_users">—</strong></div>
+      <div class="stat"><span>Published videos</span><strong data-stat="published_videos">—</strong></div>
+      <div class="stat"><span>Draft videos</span><strong data-stat="draft_videos">—</strong></div>
+      <div class="stat"><span>Music videos</span><strong data-stat="music_videos">—</strong></div>
+      <div class="stat"><span>Dance videos</span><strong data-stat="dance_videos">—</strong></div>
+      <div class="stat"><span>Cultural Arts videos</span><strong data-stat="cultural_arts_videos">—</strong></div>
+      <div class="stat"><span>Total categories</span><strong data-stat="total_categories">—</strong></div>
+    </section>
+    <section class="panel admin-form-panel" id="add-video"><div class="section-head"><div><div class="eyebrow">Content library</div><h2 data-video-form-heading>Add new video</h2></div><button class="btn btn-outline admin-cancel-edit" type="button" data-cancel-video-edit hidden>Cancel edit</button></div>
+      <form data-video-form>
+        <div class="admin-video-layout"><div class="form-grid">
+          <div class="field wide"><label for="admin-video-title">Video title</label><input id="admin-video-title" name="title" maxlength="180" placeholder="Enter a lesson title" required></div>
+          <div class="field wide"><label for="admin-video-description">Video description</label><textarea id="admin-video-description" name="description" rows="3" maxlength="10000" placeholder="What will learners discover?"></textarea></div>
+          <div class="field wide"><label for="admin-youtube-url">YouTube URL</label><input id="admin-youtube-url" name="youtube_url" type="url" placeholder="https://www.youtube.com/watch?v=…" required><small class="muted" data-youtube-validation>Paste a YouTube watch, short, embed or live URL.</small></div>
+          <div class="field"><label for="admin-main-category">Main category</label><select id="admin-main-category" name="main_category" required><option value="">Choose a main category</option></select></div>
+          <div class="field"><label for="admin-subcategory">Subcategory</label><select id="admin-subcategory" name="category_id" required disabled><option value="">Choose a subcategory</option></select></div>
+          <div class="field"><label for="admin-instructor">Instructor name</label><input id="admin-instructor" name="instructor_name" maxlength="120" placeholder="Instructor name" required></div>
+          <div class="field"><label for="admin-difficulty">Difficulty level</label><select id="admin-difficulty" name="difficulty_level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+          <div class="field wide"><label for="admin-thumbnail-url">Custom thumbnail URL <span class="muted">(optional)</span></label><input id="admin-thumbnail-url" name="thumbnail_url" type="url" placeholder="Leave blank to use the YouTube thumbnail"></div>
+          <div class="field"><label for="admin-publish-status">Publish status</label><select id="admin-publish-status" name="is_published"><option value="false">Save as draft</option><option value="true">Publish now</option></select></div>
+        </div>
+        <div class="video-preview-card"><div class="video-preview-frame" data-video-preview><div class="preview-empty">YouTube preview will appear here</div></div><div class="video-preview-copy"><span class="eyebrow">Preview</span><h3 data-preview-title>Your video title</h3><p class="muted" data-preview-description>Check the lesson preview before publishing.</p><img class="preview-thumbnail" data-preview-thumbnail alt="Generated YouTube thumbnail" hidden><span class="preview-thumbnail-placeholder" data-preview-thumbnail-placeholder hidden>♫ Thumbnail preview unavailable</span></div></div></div>
+        <div class="admin-form-actions"><button class="btn" type="submit" data-save-video>Save as draft</button><button class="btn btn-outline" type="button" data-clear-video-form>Cancel</button><span class="muted">YouTube videos stay hosted on YouTube.</span></div>
+      </form>
+    </section>
+    <section class="panel" id="manage-videos"><div class="section-head"><div><div class="eyebrow">Content library</div><h2>Manage videos</h2></div><button class="btn btn-outline" type="button" data-refresh-videos>↻ Refresh</button></div>
+      <div class="admin-filters"><label>Search videos<input type="search" data-video-search placeholder="Title, instructor or category"></label><label>Main category<select data-video-main-filter><option value="">All main categories</option></select></label><label>Status<select data-video-status-filter><option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option></select></label></div>
+      <div class="table-wrap"><table class="admin-table admin-video-table"><thead><tr><th>Thumbnail</th><th>Title</th><th>Category</th><th>Difficulty</th><th>Status</th><th>Date added</th><th>Actions</th></tr></thead><tbody data-video-table><tr><td colspan="7" class="muted">Loading videos…</td></tr></tbody></table></div>
+    </section>
+    <section class="panel" id="manage-categories"><div class="section-head"><div><div class="eyebrow">Learning structure</div><h2>Manage categories</h2></div></div>
+      <form class="category-admin-form" data-category-form><input type="hidden" name="category_id"><div class="field"><label for="category-main-input">Main category</label><input id="category-main-input" name="main_category" list="admin-main-category-options" placeholder="Music, Dance or a new main category" maxlength="80" required><datalist id="admin-main-category-options"></datalist></div><div class="field"><label for="category-name-input">Subcategory name</label><input id="category-name-input" name="name" maxlength="100" placeholder="e.g. Veena" required></div><div class="field category-description-field"><label for="category-description-input">Description</label><input id="category-description-input" name="description" maxlength="2000" placeholder="Describe this learning category"></div><div class="field category-submit-field"><label>&nbsp;</label><div class="category-form-buttons"><button class="btn" type="submit" data-save-category>＋ Add category</button><button class="btn btn-outline" type="button" data-cancel-category-edit hidden>Cancel</button></div></div></form>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>Category</th><th>Main category</th><th>Description</th><th>Videos</th><th>Actions</th></tr></thead><tbody data-category-table><tr><td colspan="5" class="muted">Loading categories…</td></tr></tbody></table></div>
+    </section>
+    <section class="panel" id="manage-users"><div class="section-head"><div><div class="eyebrow">Community</div><h2>Manage users</h2></div></div>
+      <div class="admin-filters user-filters"><label>Search users<input type="search" data-user-search placeholder="Name, username or email"></label><label>Account status<select data-user-status-filter><option value="">All accounts</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label></div>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Registered</th><th>Status</th><th>Role</th><th>Action</th></tr></thead><tbody data-user-table><tr><td colspan="7" class="muted">Loading users…</td></tr></tbody></table></div>
+    </section>
+  </main>
+</div>
+<dialog class="admin-dialog" data-admin-preview><div class="admin-dialog-head"><div><div class="eyebrow">Lesson preview</div><h2 data-dialog-video-title>Preview</h2></div><button class="btn btn-outline" type="button" data-close-preview>Close</button></div><div class="video-preview-frame dialog-video-frame" data-dialog-video-frame></div><p class="muted" data-dialog-video-meta></p></dialog>
+<dialog class="admin-dialog user-detail-dialog" data-user-detail><div class="admin-dialog-head"><div><div class="eyebrow">Account details</div><h2 data-dialog-user-name>User</h2></div><button class="btn btn-outline" type="button" data-close-user>Close</button></div><div class="user-detail-content" data-dialog-user-details></div></dialog>
+</body></html>
